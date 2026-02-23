@@ -9,12 +9,11 @@ export default function Home() {
   return (
     <div>
       <Hero />
-      <Skills />
       <About />
+      <Skills />
       <Projects />
       <Testimonials />
       <Contact />
     </div>
   )
 }
-
