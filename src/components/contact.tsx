@@ -1,43 +1,69 @@
-"use client"
+"use client";
 
-import { useRef, useState } from "react"
-import { motion } from "framer-motion"
-import { Facebook, Github, Linkedin, Instagram, Mail, Phone, Send } from "lucide-react"
-import emailjs from "@emailjs/browser"
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Facebook,
+  Github,
+  Linkedin,
+  Instagram,
+  Mail,
+  Phone,
+  Send,
+} from "lucide-react";
+import emailjs from "@emailjs/browser";
 
 const socialLinks = [
-  { href: "https://www.facebook.com/profile.php?id=61567843524203", label: "Facebook profile",  icon: Facebook  },
-  { href: "https://github.com/muhammadzaki791",                     label: "GitHub profile",     icon: Github    },
-  { href: "https://www.instagram.com/muhammad_zaki791/",            label: "Instagram profile",  icon: Instagram },
-  { href: "https://www.linkedin.com/in/muhammad-zaki-444244302/",   label: "LinkedIn profile",   icon: Linkedin  },
-]
+  {
+    href: "https://www.facebook.com/profile.php?id=61567843524203",
+    label: "Facebook profile",
+    icon: Facebook,
+  },
+  {
+    href: "https://github.com/muhammadzaki791",
+    label: "GitHub profile",
+    icon: Github,
+  },
+  {
+    href: "https://www.instagram.com/muhammad_zaki791/",
+    label: "Instagram profile",
+    icon: Instagram,
+  },
+  {
+    href: "https://www.linkedin.com/in/muhammad-zaki-444244302/",
+    label: "LinkedIn profile",
+    icon: Linkedin,
+  },
+];
 
 export function Contact() {
-  const formRef                     = useRef<HTMLFormElement>(null)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle")
+  const formRef = useRef<HTMLFormElement>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<
+    "idle" | "success" | "error"
+  >("idle");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setSubmitStatus("idle")
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus("idle");
 
     try {
       await emailjs.sendForm(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
         e.currentTarget,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
-      )
-      setSubmitStatus("success")
-      formRef.current?.reset()
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
+      );
+      setSubmitStatus("success");
+      formRef.current?.reset();
     } catch (error) {
-      console.error("EmailJS error:", error)
-      setSubmitStatus("error")
+      console.error("EmailJS error:", error);
+      setSubmitStatus("error");
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
-  }
+  };
 
   return (
     <section
@@ -52,7 +78,6 @@ export function Contact() {
       />
 
       <div className="container mx-auto px-4 max-w-6xl relative z-10">
-
         {/* Header */}
         <motion.div
           className="text-center mb-14"
@@ -66,17 +91,15 @@ export function Contact() {
             id="contact-heading"
             className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-4"
           >
-            Let&apos;s{" "}
-            <span className="text-gradient">Work Together</span>
+            Let&apos;s <span className="text-gradient">Work Together</span>
           </h2>
           <p className="text-zinc-400 text-base max-w-lg mx-auto leading-relaxed">
-            I&apos;m currently open to remote frontend and full-stack opportunities.
-            Have a project in mind? Let&apos;s talk.
+            I&apos;m currently open to remote frontend and full-stack
+            opportunities. Have a project in mind? Let&apos;s talk.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-10 items-start">
-
           {/* ── Form ── */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -92,8 +115,14 @@ export function Contact() {
             >
               {/* Name */}
               <div className="space-y-1.5">
-                <label htmlFor="name" className="block text-sm font-medium text-zinc-300">
-                  Your Name <span aria-hidden="true" className="text-indigo-400">*</span>
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-medium text-zinc-300"
+                >
+                  Your Name{" "}
+                  <span aria-hidden="true" className="text-indigo-400">
+                    *
+                  </span>
                 </label>
                 <input
                   id="name"
@@ -108,8 +137,14 @@ export function Contact() {
 
               {/* Email */}
               <div className="space-y-1.5">
-                <label htmlFor="email" className="block text-sm font-medium text-zinc-300">
-                  Email Address <span aria-hidden="true" className="text-indigo-400">*</span>
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-zinc-300"
+                >
+                  Email Address{" "}
+                  <span aria-hidden="true" className="text-indigo-400">
+                    *
+                  </span>
                 </label>
                 <input
                   id="email"
@@ -124,9 +159,14 @@ export function Contact() {
 
               {/* Website */}
               <div className="space-y-1.5">
-                <label htmlFor="website" className="block text-sm font-medium text-zinc-300">
+                <label
+                  htmlFor="website"
+                  className="block text-sm font-medium text-zinc-300"
+                >
                   Website{" "}
-                  <span className="text-zinc-600 text-xs font-normal">(optional)</span>
+                  <span className="text-zinc-600 text-xs font-normal">
+                    (optional)
+                  </span>
                 </label>
                 <input
                   id="website"
@@ -140,8 +180,14 @@ export function Contact() {
 
               {/* Message */}
               <div className="space-y-1.5">
-                <label htmlFor="message" className="block text-sm font-medium text-zinc-300">
-                  Message <span aria-hidden="true" className="text-indigo-400">*</span>
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-medium text-zinc-300"
+                >
+                  Message{" "}
+                  <span aria-hidden="true" className="text-indigo-400">
+                    *
+                  </span>
                 </label>
                 <textarea
                   id="message"
@@ -165,12 +211,18 @@ export function Contact() {
 
               {/* Status feedback */}
               {submitStatus === "success" && (
-                <p role="status" className="text-emerald-400 text-sm font-medium text-center">
+                <p
+                  role="status"
+                  className="text-emerald-400 text-sm font-medium text-center"
+                >
                   Message sent! I&apos;ll get back to you soon.
                 </p>
               )}
               {submitStatus === "error" && (
-                <p role="alert" className="text-red-400 text-sm font-medium text-center">
+                <p
+                  role="alert"
+                  className="text-red-400 text-sm font-medium text-center"
+                >
                   Something went wrong. Please try again or email me directly.
                 </p>
               )}
@@ -191,8 +243,8 @@ export function Contact() {
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed">
                 I seek to push the limits of creativity to create high-engaging,
-                user-friendly, and memorable interactive experiences. Whether you
-                have a full-time role, a freelance project, or just want to
+                user-friendly, and memorable interactive experiences. Whether
+                you have a full-time role, a freelance project, or just want to
                 connect — my inbox is always open.
               </p>
             </div>
@@ -205,7 +257,10 @@ export function Contact() {
                 aria-label="Send email to muhammadzaki.ayaz@gmail.com"
               >
                 <div className="w-10 h-10 rounded-xl bg-indigo-600/15 flex items-center justify-center flex-shrink-0 group-hover:bg-indigo-600/25 transition-colors duration-200">
-                  <Mail className="w-4 h-4 text-indigo-400" aria-hidden="true" />
+                  <Mail
+                    className="w-4 h-4 text-indigo-400"
+                    aria-hidden="true"
+                  />
                 </div>
                 <div>
                   <div className="text-zinc-500 text-xs mb-0.5">Email</div>
@@ -221,7 +276,10 @@ export function Contact() {
                 aria-label="Call +92 312 2587835"
               >
                 <div className="w-10 h-10 rounded-xl bg-indigo-600/15 flex items-center justify-center flex-shrink-0 group-hover:bg-indigo-600/25 transition-colors duration-200">
-                  <Phone className="w-4 h-4 text-indigo-400" aria-hidden="true" />
+                  <Phone
+                    className="w-4 h-4 text-indigo-400"
+                    aria-hidden="true"
+                  />
                 </div>
                 <div>
                   <div className="text-zinc-500 text-xs mb-0.5">Phone</div>
@@ -237,7 +295,11 @@ export function Contact() {
               <p className="text-zinc-600 text-xs font-semibold uppercase tracking-widest mb-3">
                 Find me on
               </p>
-              <div className="flex items-center gap-3" role="list" aria-label="Social media links">
+              <div
+                className="flex items-center gap-3"
+                role="list"
+                aria-label="Social media links"
+              >
                 {socialLinks.map(({ href, label, icon: Icon }) => (
                   <motion.a
                     key={label}
@@ -256,9 +318,8 @@ export function Contact() {
               </div>
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>
-  )
+  );
 }
